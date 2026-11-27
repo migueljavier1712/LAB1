@@ -1,0 +1,27 @@
+using UnityEngine;
+
+public class EnemigoVida : MonoBehaviour
+{
+    public int vida = 3;
+
+
+    public void RecibirDano(int cantidadDano)
+    {
+
+        vida = vida - cantidadDano;
+
+
+        if (vida <= 0)
+        {
+            Morir();
+        }
+    }
+
+
+    void Morir()
+    {
+        Debug.Log("El enemigo ha sido derrotado.");
+
+        Destroy(gameObject);
+    }
+}
