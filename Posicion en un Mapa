@@ -1,0 +1,29 @@
+using System;
+using Unity.VisualScripting;
+using UnityEngine;
+
+public class Enemy : MonoBehaviour
+{
+    public float velocidad = 10;
+    public int daño = 10;
+
+    void Update()
+    {
+        Vector2 movimiento = transform.position = Vector2.right;
+        transform.position = movimiento * velocidad * Time.deltaTime;
+    }
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        Enemy enemigo = other.GetComponent<Enemy>();
+        if (enemigo != null)
+        {
+            enemigo.RecibirDano(daño);
+            Destroy(gameObject);
+        }
+    }
+
+    private void RecibirDano(int daño)
+    {
+        Debug.Log("El objeto a sido destruido");
+    }
+}
