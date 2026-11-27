@@ -1,0 +1,36 @@
+using System;
+using UnityEngine;
+
+public class player : MonoBehaviour
+{
+    public string nombre;
+    public int vida = 67;
+    public float velocidad = 5;
+
+    void Update()
+    {
+        Mover();
+    }
+    public void Mover() 
+    {
+        float x = -1;
+        float y = -1;
+
+        if (Input.GetKey(KeyCode.A))
+            x = -1;
+        if (Input.GetKey(KeyCode.D))
+            x = 1;
+        if (Input.GetKey(KeyCode.W))
+            y = 1;
+        if (Input.GetKey(KeyCode.S))
+            y = -1; 
+
+        Vector2 movimiento = new Vector2(x,y);
+        transform.position = movimiento * velocidad * Time.deltaTime; 
+    }
+    public void RecibirDaño(int daño)
+    {
+        vida-= daño;
+        Debug.Log("Vida de jugador" + vida);
+    }
+}
